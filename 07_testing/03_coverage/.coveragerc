@@ -1,0 +1,10 @@
+[run]
+source = .
+branch = true
+
+[report]
+# мінімальний поріг покриття: якщо менше, команда завершується з помилкою
+fail_under = 95
+omit =
+    test_*.py
+    demo_*.py

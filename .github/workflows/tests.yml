@@ -1,0 +1,26 @@
+name: tests
+
+on: [push, pull_request]
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: 07_testing
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - run: pipx install poetry
+      - run: poetry env use 3.14
+      - run: poetry install
+      - run: make test
+      # падає, якщо покриття менше за поріг fail_under з .coveragerc
+      - run: make coverage
+      - run: make xml
+      - uses: actions/upload-artifact@v4
+        with:
+          name: coverage-xml
+          path: 07_testing/03_coverage/coverage.xml
